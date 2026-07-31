@@ -1,0 +1,30 @@
+SAFE FIRST BOOT
+
+1. Keep the removable build surface off, or protect the bed with cardboard.
+2. Raise the nozzle at least 40-50 mm.
+3. Put firmware.bin alone on a FAT32 microSD card.
+4. Turn the printer off, insert the card, and power on.
+5. Confirm the card file becomes FIRMWARE.CUR.
+6. Connect Pronterface at 115200 baud.
+7. Run one line at a time:
+
+M502
+M500
+M851 Z0
+M500
+M280 P0 S160
+M280 P0 S10
+M119
+
+With the probe pin hanging freely, the probe input must say OPEN.
+
+8. Push the pin upward gently and run:
+
+M119
+
+It must change to TRIGGERED.
+
+Do not Auto Home if it does not switch correctly.
+
+9. When the test passes, Auto Home with the nozzle raised and one hand on the
+power switch. Trigger the probe early with your finger to verify Z stops.
